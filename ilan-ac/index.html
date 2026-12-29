@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>İlanı aç</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#161112;color:#f6efee;font:17px/1.45 system-ui,sans-serif;text-align:center}a{display:block;padding:16px 24px;border-radius:12px;border:1px solid #5a4648;color:#fff;text-decoration:none;font-weight:600}#pro{background:#c4161c;border-color:#c4161c;padding:26px 24px;font-size:20px}[hidden]{display:none}</style>
+</head><body><p id="msg">İlan hazır</p><a id="pro" hidden>Sahibinden Pro’da aç</a><a id="app" hidden>Normal sahibinden uygulamasında aç</a>
+<script>
+// Yalnızca sahibinden.com ilan adreslerini kabul eder.
+const yol=decodeURIComponent(location.hash.slice(1));
+if(/^[a-z0-9.-]{1,300}$/.test(yol)&&/(^|-)\d{6,12}$/.test(yol)){
+ // https bağlantısına dokununca iPhone, yüklü sahibinden uygulamasını (Pro) açar.
+ const web='https://www.sahibinden.com/ilan/'+yol+'/detay',p=document.getElementById('pro'),a=document.getElementById('app');
+ p.href=web;a.href='sahibinden://'+web;p.hidden=a.hidden=false;
+}else document.getElementById('msg').textContent='İlan bağlantısı geçersiz.';
+</script></body></html>
